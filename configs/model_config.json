@@ -1,0 +1,101 @@
+{
+  "horizon": 10,
+  "history": 8,
+  "variants": [
+    "direct_aux",
+    "chain"
+  ],
+  "seed": 42,
+  "width": 256,
+  "heads": 8,
+  "layers_per_stage": 2,
+  "dropout": 0.1,
+  "activation_checkpointing": true,
+  "head_cudnn_allow_tf32": true,
+  "weight_decay": 0.02,
+  "gradient_clip": 1.0,
+  "heatmap_sigma_cells": 1.0,
+  "target_sigma_cells": 1.0,
+  "focal_alpha": 2.0,
+  "focal_beta": 4.0,
+  "state_scale_floor": [
+    0.001,
+    0.001,
+    0.01,
+    0.01
+  ],
+  "window_sampling": {
+    "train_max_per_seq": 10,
+    "dev_max_per_seq": 6,
+    "min_stride": 10,
+    "clean_start_min_iou": 0.25,
+    "min_future_valid_steps": 8,
+    "min_valid_tokens": 16
+  },
+  "curriculum": {
+    "short_history_prob": 0.35,
+    "short_k_choices": [1, 2, 3, 4, 5, 6, 7],
+    "short_k_probs": [0.10, 0.22, 0.24, 0.18, 0.10, 0.08, 0.08],
+    "modality_degrade_prob": 0.15,
+    "modality_degrade_noise_std": 0.25,
+    "modality_degrade_channel_drop": 0.15
+  },
+  "training": {
+    "batch_size": 16,
+    "eval_batch_size": 16,
+    "log_every": 250,
+    "warmup_steps": 80,
+    "min_lr_ratio": 0.1,
+    "selection_k8_weight": 0.70,
+    "selection_k3_weight": 0.30,
+    "stages": [
+      {
+        "name": "geom",
+        "steps": 800,
+        "lr": 0.0002,
+        "state_grad_scale": 0.0,
+        "with_spatial": false
+      },
+      {
+        "name": "future",
+        "steps": 1600,
+        "lr": 0.0002,
+        "geom_lr_scale": 0.25,
+        "state_grad_scale": 0.0,
+        "with_spatial": true
+      },
+      {
+        "name": "readout",
+        "steps": 1000,
+        "lr": 0.0004,
+        "state_grad_scale": 0.0,
+        "with_spatial": false
+      },
+      {
+        "name": "joint",
+        "steps": 1400,
+        "lr": 0.0001,
+        "world_lr_scale": 0.25,
+        "state_grad_scale": 0.1,
+        "with_spatial": true
+      }
+    ]
+  },
+  "loss_weights": {
+    "flow": 1.0,
+    "pointmap": 1.0,
+    "future_target": 4.0,
+    "future_bg": 1.0,
+    "spatial_heatmap": 0.5,
+    "spatial_box_l1": 2.0,
+    "spatial_box_giou": 1.0,
+    "state_l1": 2.0,
+    "state_giou": 2.0,
+    "step_motion": 1.5,
+    "attn_kl": 0.5
+  },
+  "within_stream_time": "bidirectional",
+  "between_streams": "chain C->F->P->Z; direct_aux shared encoder + geom aux",
+  "selection_split": "new_dev",
+  "blind_reference_split": "blind_yellow4"
+}

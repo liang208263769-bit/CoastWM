@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coastwm"
+version = "1.0.0"
+description = "CoastWM: Cross-Modal Outage-Aware Spatiotemporal World Model for Visible-Thermal Tracking"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Hongrui Liang", email = "liang208263769@gmail.com" },
+]
+dependencies = [
+    "torch>=1.13.1",
+    "torchvision>=0.14.1",
+    "numpy>=1.23.0",
+    "opencv-python>=4.7.0",
+    "PyYAML>=6.0",
+    "easydict>=1.10",
+    "safetensors>=0.4.0",
+    "timm>=0.6.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/liang208263769-bit/CoastWM"
+Repository = "https://github.com/liang208263769-bit/CoastWM"
+"Model Weights" = "https://huggingface.co/liang208263769-bit/CoastWM"
+
+[tool.setuptools.packages.find]
+include = ["coastwm*"]

@@ -1,0 +1,49 @@
+{
+  "expected_num_sequences": 245,
+  "pr_thresh_px": 20.0,
+  "npr_thresh": 0.2,
+  "dataset_search_roots": [
+    "./data/LasHeR/testingset"
+  ],
+  "search_roots": [
+    "./data/LasHeR/testingset"
+  ],
+  "sequence_list_candidates": [
+    "./data/LasHeR/lasher_testingset_245.txt"
+  ],
+  "benchmarks": [
+    {
+      "name": "lasher245_occ20",
+      "description": "LasHeR 245 sequences: 20-frame continuous dual-modality blackout (t=40..59, first 200 frames)",
+      "degradation_mode": "both",
+      "start_frame": 40,
+      "duration_frames": 20,
+      "max_frames_per_seq": 200
+    },
+    {
+      "name": "lasher245_rgb_drop20",
+      "description": "LasHeR 245 sequences: 20-frame visible-only dropout (t=40..59, first 200 frames)",
+      "degradation_mode": "rgb_only",
+      "start_frame": 40,
+      "duration_frames": 20,
+      "max_frames_per_seq": 200
+    },
+    {
+      "name": "lasher245_nuc_periodic",
+      "description": "LasHeR 245 sequences: periodic thermal NUC shutter blanking (8 frames every 60 frames, first 200 frames)",
+      "degradation_mode": "periodic_nuc_both",
+      "nuc_period": 60,
+      "nuc_duration": 8,
+      "nuc_start": 30,
+      "max_frames_per_seq": 200
+    },
+    {
+      "name": "lasher245_clean_full",
+      "description": "LasHeR 245 sequences: full-length clean OPE without synthetic outages",
+      "degradation_mode": null,
+      "start_frame": 0,
+      "duration_frames": 0,
+      "max_frames_per_seq": 0
+    }
+  ]
+}

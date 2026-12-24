@@ -1,0 +1,18 @@
+CoastWM: Third-Party Software Notices and Attributions
+======================================================
+
+This repository builds upon the following open-source projects:
+
+1. LightFC-X (packages/lightfcx/)
+   - Upstream: https://github.com/LiYunfengLYF/LightFC-X
+   - Copyright (c) 2025 LiYunfengLYF
+   - License: MIT License (full text included at packages/lightfcx/LICENSE)
+   - Usage: Frozen cross-modal RGB-T observation backbone and localization head.
+   - Note: Pretrained LightFC-X weights (RGBTer_lightfc_ep0045.pth.tar) are not redistributed
+     in this repository or in the CoastWM Hugging Face repository. Download them directly
+     from the official LightFC-X release subject to its license terms.
+
+2. Offline Teacher Models (used only for training supervision generation; not bundled):
+   - SEA-RAFT (optical flow teacher)
+   - VGGT / VGGT-Omega (relative 3D pointmap teacher)
+   Refer to their upstream repositories and licenses if regenerating offline teacher caches.

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightfcx-core"
+version = "0.1.0"
+description = "Embedded LightFC-X frozen cross-modal observer primitives for CoastWM (MIT License)"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=1.13.1",
+    "timm>=0.6.12",
+    "easydict>=1.10",
+    "PyYAML>=6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["lib*", "utils*"]

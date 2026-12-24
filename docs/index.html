@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoastWM: Cross-Modal Outage-Aware Spatiotemporal World Model for Visible-Thermal Tracking</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --highlight: #fef9c3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+    .authors {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .affil {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .teaser {
+      background: #0b101b;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .teaser img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+    .caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: center;
+    }
+    section {
+      margin-top: 56px;
+    }
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 650;
+      margin: 22px 0 10px;
+    }
+    p {
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .figure-box img {
+      width: 100%;
+      display: block;
+      border-radius: 6px;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 20px;
+      margin-top: 18px;
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .demo-card img {
+      width: 100%;
+      display: block;
+      background: #0b101b;
+    }
+    .demo-body {
+      padding: 14px 16px;
+    }
+    .demo-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .demo-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    thead th {
+      background: var(--surface);
+      font-weight: 700;
+    }
+    tr.ours {
+      background: #eff6ff;
+      font-weight: 650;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; }
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CoastWM: Cross-Modal Outage-Aware Spatiotemporal World Model for Visible-Thermal Tracking</h1>
+      <div class="authors">Hongrui Liang</div>
+      <div class="affil">
+        College of Control Science and Engineering, Zhejiang University<br>
+        Contact: <a href="mailto:liang208263769@gmail.com">liang208263769@gmail.com</a>
+      </div>
+      <div class="links">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.39117">Paper (arXiv:2612.39117)</a>
+        <a class="btn" href="https://github.com/liang208263769-bit/CoastWM">Code (GitHub)</a>
+        <a class="btn" href="https://huggingface.co/liang208263769-bit/CoastWM">Model Weights (Hugging Face)</a>
+        <a class="btn" href="#demos">Video Examples</a>
+        <a class="btn" href="#results">Benchmarks</a>
+        <a class="btn" href="#citation">BibTeX</a>
+      </div>
+      <div class="teaser">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_worldmodel_rollout.gif" alt="CoastWM 10-step causal world model rollout">
+      </div>
+      <p class="caption">
+        On-demand 10-step causal latent rollout during dual-modality sensor blackout (Input = 0):
+        Stage 1 Optical Flow &rarr; Stage 2 Relative 3D Depth &rarr; Stage 3/4 Readout Attention &rarr; Decoded Box Trajectory.
+      </p>
+    </header>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>
+        Dual-modality tracking over visible and thermal infrared imagery relies on current-frame appearance matching and therefore loses targets
+        during prolonged simultaneous outages. To bridge such outages, we propose <strong>CoastWM</strong>, a 17.69M-parameter Cross-Modal
+        Outage-Aware Spatiotemporal World Model pairing a frozen dual-modality observer (LightFC-X, 9.56M) with a learnable dynamics module (8.13M).
+      </p>
+      <p>
+        From a short observation history (<em>K = 1..8</em>), CoastWM sequentially predicts optical flow (<em>F</em>), warps observer features via
+        forward splatting to estimate relative 3D point maps (<em>P</em>), and generates future latent features (<em>Z&#770;</em>). Differential
+        template readout decodes these latent features into multi-step motion priors, followed by damped velocity extrapolation beyond the rollout
+        horizon. During online inference, pixel-level self-detection, on-demand rollout, and Anti-Deadlock State-Machine Gating (AD-Gate) coordinate
+        tracking, coasting, and relocking without external outage flags. Across LasHeR, zero-shot VTUAV sequences, and real-world UAV clips, CoastWM
+        outperforms larger Transformer trackers under dual-modality outages while preserving clean-sequence accuracy at 3.0% to 3.6% rollout overhead.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-tag">01 / Stage-Causal Rollout</div>
+          <p style="margin:0;font-size:0.92rem;">Sequentially predicts optical flow, forward-splatted relative 3D point maps, and future latent features from variable short histories (K = 1..8).</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">02 / Differential Readout</div>
+          <p style="margin:0;font-size:0.92rem;">Extracts multi-step motion priors across the 10-step neural horizon via template correlation with damped extrapolation beyond H = 10.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">03 / Flag-Free AD-Gate</div>
+          <p style="margin:0;font-size:0.92rem;">Uses single-frame pixel self-detection to coordinate Track, on-demand FP16 Coast, glare adaptation, Soft-Relock, and anti-deadlock Escape.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <h2>Architecture &amp; Mechanism</h2>
+      <div class="figure-box">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/architecture.png" alt="CoastWM Architecture">
+        <p class="caption">Overall framework coupling the frozen LightFC-X observer (9.56M), directed world model (8.13M), differential readout, and AD-Gate.</p>
+      </div>
+      <div class="figure-box">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/internals_rollout.png" alt="Internal Rollout Mechanism">
+        <p class="caption">Internal rollout diagnostics under full blackout: Stage 1 Flow, Stage 2 Relative Depth, Readout Attention shift, and closed-loop output.</p>
+      </div>
+      <div class="figure-box" style="max-width:760px;margin-left:auto;margin-right:auto;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/adgate_timeline.png" alt="AD-Gate Timeline">
+        <p class="caption">AD-Gate state transitions coordinating Track, on-demand Coast, Soft-Relock, and Escape.</p>
+      </div>
+    </section>
+
+    <section id="demos">
+      <h2>Video Examples (Aligned with Paper Figs. 5-7)</h2>
+      <p>Unified color legend: <strong>Yellow</strong> = committed tracker output (<code>committed_box_rgb_xywh</code>), <strong>Blue</strong> = ground truth (when available), <strong>Dashed</strong> = competing baselines.</p>
+
+      <h3>1. LasHeR Outage Protocols (Paper Fig. 6)</h3>
+
+      <div class="demo-card" style="margin-bottom:20px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_lasher_occ20_truck.gif" alt="LasHeR truckgonorth Occ-20 comparison">
+        <div class="demo-body">
+          <div class="demo-title">Dual-Modality Outage (LasHeR truckgonorth, Occ-20, t=40..59)</div>
+          <p class="demo-desc">Matches the Fig. 5 teaser sequence: CoastWM coasts through the 20-frame full RGB+TIR blackout and relocks cleanly, whereas LightFC-X drifts off target.</p>
+        </div>
+      </div>
+
+      <div class="demo-card" style="margin-bottom:20px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_lasher_nuc_silvercarturn.gif" alt="LasHeR silvercarturn NUC-Blank comparison">
+        <div class="demo-body">
+          <div class="demo-title">Periodic Sensor Blanking (LasHeR silvercarturn, NUC-Blank)</div>
+          <p class="demo-desc">Across recurring 8-frame blanking windows every 60 frames on a turning car, CoastWM maintains tight target lock while LightFC-X diverges.</p>
+        </div>
+      </div>
+
+      <div class="demo-card" style="margin-bottom:20px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_lasher_rgbdrop_bikeinrain.gif" alt="LasHeR bikeinrain RGB-Drop-20 comparison">
+        <div class="demo-body">
+          <div class="demo-title">Visible-Channel Dropout (LasHeR bikeinrain, RGB-Drop-20, t=40..59)</div>
+          <p class="demo-desc">When the RGB channel drops to zero in rain while TIR stays live, CoastWM preserves tight scale and center alignment whereas LightFC-X expands across the background.</p>
+        </div>
+      </div>
+
+      <div class="figure-box" style="margin-bottom:26px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/qualitative_benchmarks.png" alt="Paper Fig. 6 qualitative summary">
+        <p class="caption">Paper Fig. 6 qualitative comparison across Occ-20 (truckgonorth), NUC-Blank (silvercarturn), and RGB-Drop-20 (bikeinrain).</p>
+      </div>
+
+      <h3>2. Zero-Shot Aerial Benchmark (VTUAV 1080p, Six-Tracker SOTA Comparison)</h3>
+
+      <div class="demo-card" style="margin-bottom:20px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_vtuav_6way_car.gif" alt="Six-way SOTA comparison on VTUAV car_094">
+        <div class="demo-body">
+          <div class="demo-title">Six-Tracker Comparison on Aerial High-Speed Vehicle (VTUAV car_094, 1080p)</div>
+          <p class="demo-desc">CoastWM (17.69M, IoU = 0.842) coasts through dual-modality blackout and relocks immediately, whereas SUTrack (213.3M), BAT (92.8M), ViPT (93.4M), SDSTrack (107.8M), and LightFC-X drift off target.</p>
+        </div>
+      </div>
+
+      <div class="demo-card" style="margin-bottom:26px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_vtuav_6way_elebike.gif" alt="Six-way SOTA comparison on VTUAV elebike_023">
+        <div class="demo-body">
+          <div class="demo-title">Six-Tracker Comparison on Roadside E-Bike (VTUAV elebike_023, 1080p)</div>
+          <p class="demo-desc">CoastWM (17.69M, IoU = 0.855) glides smoothly across the 20-frame blackout and locks cleanly on recovery, while SUTrack (213.3M), ViPT (93.4M), SDSTrack (107.8M), and LightFC-X drift onto parked vehicles or background, and BAT (92.8M, IoU = 0.670) lags behind.</p>
+        </div>
+      </div>
+
+      <h3>3. Real-World 1080p UAV Field Flights (Paper Fig. 7)</h3>
+
+      <div class="demo-card" style="margin-bottom:20px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_uav_canopy_occ.gif" alt="Real-world UAV canopy occlusion clip01">
+        <div class="demo-body">
+          <div class="demo-title">Tree-Canopy Occlusion (clip01_canopy_occ, Paper Fig. 7a)</div>
+          <p class="demo-desc">Onboard DJI UAV capture tracking a scooter beneath dense foliage occlusions against KF + AD-Gate, Freeze + Expand, and LightFC-X.</p>
+        </div>
+      </div>
+
+      <div class="demo-card" style="margin-bottom:20px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_uav_field_overpass.gif" alt="Real-world DJI UAV 76-frame overpass occlusion clip02">
+        <div class="demo-body">
+          <div class="demo-title">76-Frame Solid Overpass Occlusion (clip02_overpass_turn, Paper Fig. 7b)</div>
+          <p class="demo-desc">Onboard UAV footage showing a 2.5s solid overpass occlusion with sparse on-demand world-model wake-ups (yellow markers on the confidence curve) and clean re-acquisition.</p>
+        </div>
+      </div>
+
+      <div class="demo-card" style="margin-bottom:20px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/demo_uav_dusk_car_pan.gif" alt="Real-world UAV dusk car rapid pan clip07">
+        <div class="demo-body">
+          <div class="demo-title">Dusk Rapid Gimbal Pan (clip07_dusk_car_pan, Paper Fig. 7c)</div>
+          <p class="demo-desc">Fast dusk vehicle tracking under abrupt UAV gimbal panning; CoastWM stays centered while baseline trackers lag or drift.</p>
+        </div>
+      </div>
+
+      <div class="figure-box" style="margin-top:22px;">
+        <img src="https://raw.githubusercontent.com/liang208263769-bit/CoastWM/main/assets/uav_field_validation.png" alt="Paper Fig. 7 real-world UAV field validation">
+        <p class="caption">Paper Fig. 7 real-world 1080p UAV field validation across clip01_canopy_occ, clip02_overpass_turn, and clip07_dusk_car_pan.</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2>Main Quantitative Results</h2>
+
+      <h3>1. LasHeR (Full 245 Test Sequences)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tracker</th>
+              <th>Params (M)</th>
+              <th>Clean-Full (PR / SR)</th>
+              <th>Occ-20 (PR / SR / IoU<sub>out</sub>)</th>
+              <th>NUC-Blank (PR / SR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ViPT</td><td>92.83</td><td>65.1 / 52.5</td><td>44.32 / 36.22 / 0.0243</td><td>44.35 / 37.85</td></tr>
+            <tr><td>BAT</td><td>92.83</td><td>70.2 / 56.3</td><td>48.03 / 38.94 / 0.0252</td><td>47.53 / 40.16</td></tr>
+            <tr><td>SDSTrack</td><td>109.10</td><td>66.5 / 53.1</td><td>44.22 / 36.02 / 0.0235</td><td>45.49 / 38.33</td></tr>
+            <tr><td>SUTrack-B224</td><td>213.30</td><td><strong>74.0 / 60.0</strong></td><td>62.66 / 52.10 / 0.0231</td><td>59.50 / 49.42</td></tr>
+            <tr><td>LightFC-X (Base)</td><td>9.56</td><td>63.1 / 49.9</td><td>43.00 / 35.23 / 0.0489</td><td>45.95 / 37.52</td></tr>
+            <tr class="ours"><td>CoastWM (Ours)</td><td>17.69</td><td>63.0 / 49.8</td><td><strong>66.58 / 53.26 / 0.3323</strong></td><td><strong>69.62 / 55.32</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Zero-Shot Aerial Transfer on VTUAV (30 Stratified Sequences, MPR %)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Clean-150</th>
+              <th>Occ-10</th>
+              <th>Occ-20</th>
+              <th>RGB-Drop-20</th>
+              <th>NUC-Blank</th>
+              <th>NUC-Hold</th>
+              <th>Avg.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>LightFC-X</td><td>93.78</td><td>45.78</td><td>37.56</td><td>68.67</td><td>48.89</td><td>82.22</td><td>62.82</td></tr>
+            <tr><td>CV-Gate</td><td>94.00</td><td>91.55</td><td>90.00</td><td>70.89</td><td>90.00</td><td>82.67</td><td>86.52</td></tr>
+            <tr><td>KF-Gate</td><td>90.44</td><td>89.11</td><td>83.33</td><td>87.11</td><td>84.67</td><td>87.56</td><td>87.04</td></tr>
+            <tr><td>Freeze-Exp</td><td>92.67</td><td>92.89</td><td><strong>91.11</strong></td><td><strong>89.78</strong></td><td>89.33</td><td>89.11</td><td>90.81</td></tr>
+            <tr class="ours"><td>CoastWM (Ours)</td><td><strong>95.33</strong></td><td><strong>93.56</strong></td><td><strong>91.11</strong></td><td>82.89</td><td><strong>94.67</strong></td><td><strong>90.67</strong></td><td><strong>91.37</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+      <pre><button class="copy-btn" onclick="copyBib()">Copy</button><code id="bib">@article{liang2026coastwm,
+  title   = {CoastWM: Cross-Modal Outage-Aware Spatiotemporal World Model for Visible-Thermal Tracking},
+  author  = {Liang, Hongrui},
+  journal = {arXiv preprint arXiv:2612.39117},
+  year    = {2026}
+}</code></pre>
+    </section>
+
+    <footer>
+      CoastWM is released under the <a href="https://github.com/liang208263769-bit/CoastWM/blob/main/LICENSE">MIT License</a>.
+    </footer>
+  </div>
+
+  <script>
+    function copyBib() {
+      const txt = document.getElementById('bib').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = 'Copied';
+        setTimeout(() => btn.innerText = 'Copy', 1500);
+      });
+    }
+  </script>
+</body>
+</html>
